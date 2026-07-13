@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deborah Oyinloye — Content Strategist & Editorial Writer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#211E1B;
+    --paper:#F3EFE6;
+    --paper-2:#EAE3D3;
+    --wine:#8C2F26;
+    --gold:#B8892B;
+    --muted:#6B6357;
+    --line:#D9D0BC;
+    --white:#FFFDF8;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--wine);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px;
+    height:1px;
+    background:var(--wine);
+    display:inline-block;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  .wrap{
+    max-width:1040px;
+    margin:0 auto;
+    padding:0 40px;
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 22px;}
+    body{font-size:16px;}
+  }
+
+  /* ---------- Masthead / Nav ---------- */
+  .masthead{
+    border-bottom:1px solid var(--line);
+    position:sticky;
+    top:0;
+    background:rgba(243,239,230,0.92);
+    backdrop-filter:blur(6px);
+    z-index:50;
+  }
+  .masthead-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 40px;
+    max-width:1040px;
+    margin:0 auto;
+  }
+  @media (max-width:640px){ .masthead-inner{padding:14px 22px;} }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:19px;
+    letter-spacing:0.01em;
+  }
+  .brand span{color:var(--wine);}
+  nav{display:flex; gap:26px;}
+  nav a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--muted);
+    transition:color .2s;
+  }
+  nav a:hover{color:var(--wine);}
+  @media (max-width:720px){ nav{display:none;} }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:100px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--muted);
+    letter-spacing:0.05em;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(38px, 6.4vw, 66px);
+    line-height:1.04;
+    max-width:820px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--wine);
+  }
+  .hero-sub{
+    margin-top:26px;
+    max-width:560px;
+    font-size:19px;
+    color:#3a352e;
+  }
+  .hero-byline{
+    margin-top:36px;
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--muted);
+  }
+  .hero-byline strong{color:var(--ink); font-weight:500;}
+  .cta-row{
+    margin-top:42px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-decoration:none;
+    padding:14px 26px;
+    border-radius:2px;
+    display:inline-block;
+    transition:all .2s;
+  }
+  .btn-solid{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .btn-solid:hover{background:var(--wine);}
+  .btn-line{
+    border:1px solid var(--ink);
+    color:var(--ink);
+  }
+  .btn-line:hover{border-color:var(--wine); color:var(--wine);}
+
+  /* red-pen signature mark */
+  .redmark{
+    position:relative;
+    display:inline-block;
+  }
+  .redmark svg{
+    position:absolute;
+    left:-4%;
+    bottom:-0.18em;
+    width:108%;
+    height:0.5em;
+    z-index:-1;
+  }
+
+  /* ---------- Section shells ---------- */
+  section{padding:86px 0;}
+  .section-head{
+    margin-bottom:52px;
+    max-width:640px;
+  }
+  .section-head h2{
+    font-size:clamp(28px,3.6vw,40px);
+    margin-top:14px;
+  }
+  .rule{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:0;
+  }
+
+  /* ---------- About ---------- */
+  .about{
+    display:grid;
+    grid-template-columns:0.9fr 1.4fr;
+    gap:64px;
+    align-items:start;
+  }
+  @media (max-width:800px){ .about{grid-template-columns:1fr;} }
+  .about-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    padding:30px;
+  }
+  .about-card .initial{
+    font-family:'Fraunces', serif;
+    font-size:64px;
+    color:var(--wine);
+    line-height:1;
+    font-weight:600;
+  }
+  .about-card p{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--muted);
+    margin-top:18px;
+    line-height:1.7;
+  }
+  .about-body p{margin:0 0 18px; font-size:18px;}
+  .about-body p:last-child{margin-bottom:0;}
+  .pull{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:22px;
+    color:var(--ink);
+    border-left:3px solid var(--wine);
+    padding-left:20px;
+    margin:26px 0;
+  }
+
+  /* ---------- What I do : cards ---------- */
+  .grid4{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media (max-width:900px){ .grid4{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .grid4{grid-template-columns:1fr;} }
+  .service-card{
+    background:var(--white);
+    padding:30px 26px;
+    min-height:220px;
+    display:flex;
+    flex-direction:column;
+  }
+  .service-card .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--gold);
+    letter-spacing:0.08em;
+  }
+  .service-card h3{
+    font-size:20px;
+    margin-top:14px;
+    margin-bottom:14px;
+  }
+  .service-card ul{
+    margin:0;
+    padding:0;
+    list-style:none;
+    font-size:14.5px;
+    color:var(--muted);
+  }
+  .service-card li{
+    padding:6px 0;
+    border-top:1px solid #EFE9DC;
+  }
+  .service-card li:first-child{border-top:none;}
+
+  /* ---------- Featured projects ---------- */
+  .project{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:34px;
+    padding:34px 0;
+    border-top:1px solid var(--line);
+  }
+  .project:last-child{border-bottom:1px solid var(--line);}
+  @media (max-width:700px){ .project{grid-template-columns:1fr; gap:10px;} }
+  .project-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--muted);
+    letter-spacing:0.04em;
+  }
+  .project h3{
+    font-size:23px;
+    margin-bottom:10px;
+  }
+  .project p{margin:0 0 14px; color:#3a352e;}
+  .tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--wine);
+    border:1px solid var(--wine);
+    padding:4px 10px;
+    letter-spacing:0.03em;
+  }
+
+  /* ---------- Case study ---------- */
+  .casestudy{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .casestudy .section-head h2{color:var(--paper);}
+  .casestudy .eyebrow{color:var(--gold);}
+  .casestudy .eyebrow::before{background:var(--gold);}
+  .cs-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:#3b362f;
+    border:1px solid #3b362f;
+    margin-bottom:36px;
+  }
+  @media (max-width:760px){ .cs-grid{grid-template-columns:1fr;} }
+  .cs-cell{
+    background:#28241f;
+    padding:28px 26px;
+  }
+  .cs-cell .eyebrow{margin-bottom:14px;}
+  .cs-cell p{margin:0; color:#EAE3D3; font-size:15.5px;}
+  .cs-applies{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:#B8AF9C;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 20px;
+  }
+  .cs-applies span::before{content:"— "; color:var(--gold);}
+
+  /* ---------- Writing samples ---------- */
+  .samples{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:34px;
+  }
+  @media (max-width:900px){ .samples{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .samples{grid-template-columns:1fr;} }
+  .sample-col .eyebrow{margin-bottom:16px;}
+  .sample-col ul{
+    list-style:none;
+    margin:0; padding:0;
+  }
+  .sample-col li{
+    padding:10px 0;
+    border-top:1px solid var(--line);
+    font-size:15.5px;
+  }
+  .sample-col li:first-child{border-top:none;}
+
+  /* ---------- Process ---------- */
+  .process{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+    position:relative;
+  }
+  @media (max-width:800px){ .process{grid-template-columns:1fr;} }
+  .process-step{
+    padding:0 26px 0 0;
+    position:relative;
+  }
+  .process-step:not(:last-child)::after{
+    content:"→";
+    position:absolute;
+    right:-6px;
+    top:6px;
+    color:var(--gold);
+    font-size:20px;
+  }
+  @media (max-width:800px){
+    .process-step{padding:0 0 30px 0; margin-bottom:30px; border-bottom:1px solid var(--line);}
+    .process-step:not(:last-child)::after{content:"↓"; right:auto; left:0; top:auto; bottom:-2px;}
+    .process-step:last-child{border-bottom:none; margin-bottom:0;}
+  }
+  .process-step .stepnum{
+    font-family:'Fraunces', serif;
+    font-size:40px;
+    color:var(--paper-2);
+    -webkit-text-stroke:1.4px var(--wine);
+    color:transparent;
+  }
+  .process-step h3{font-size:17px; margin-top:14px;}
+  .process-step p{font-size:14.5px; color:var(--muted); margin-top:8px;}
+
+  /* ---------- Skills / tools ---------- */
+  .skills-wrap{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:60px;
+  }
+  @media (max-width:800px){ .skills-wrap{grid-template-columns:1fr;} }
+  .skill-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:14px 0;
+    border-top:1px solid var(--line);
+    gap:20px;
+  }
+  .skill-row:last-child{border-bottom:1px solid var(--line);}
+  .skill-row .label{font-family:'Fraunces', serif; font-size:17px;}
+  .skill-row .items{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--muted);
+    text-align:right;
+    max-width:280px;
+  }
+  .tools-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-content:flex-start;
+  }
+  .tool-pill{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    padding:9px 16px;
+    border:1px solid var(--line);
+    background:var(--white);
+  }
+
+  /* ---------- Testimonial-style note ---------- */
+  .note{
+    background:var(--paper-2);
+    border-left:3px solid var(--gold);
+    padding:26px 30px;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:17px;
+    color:#4a4436;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact{
+    background:var(--ink);
+    color:var(--paper);
+    padding:100px 0 70px;
+    text-align:center;
+  }
+  .contact h2{
+    color:var(--paper);
+    font-size:clamp(30px,5vw,50px);
+    max-width:680px;
+    margin:0 auto;
+  }
+  .contact p{
+    color:#B8AF9C;
+    max-width:480px;
+    margin:22px auto 40px;
+  }
+  .contact-links{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:60px;
+  }
+  footer{
+    text-align:center;
+    padding:26px 0;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:#7A7264;
+    border-top:1px solid #3b362f;
+  }
+
+  ::selection{background:var(--wine); color:var(--paper);}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">Deborah <span>Oyinloye</span></div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#work">What I Do</a>
+      <a href="#projects">Projects</a>
+      <a href="#samples">Samples</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-tag">CONTENT STRATEGIST — EDITORIAL WRITER — BRAND COMMUNICATIONS</div>
+    <h1>Words people don't just <span class="redmark">read<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M2,14 C40,4 160,4 198,14" stroke="#8C2F26" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span> — <em>they remember.</em></h1>
+    <p class="hero-sub">I help brands, nonprofits, and mission-driven organisations turn ideas into content that builds trust, moves audiences, and travels.</p>
+    <div class="hero-byline">
+      <span><strong>6+ years</strong> in editorial &amp; brand writing</span>
+      <span><strong>Lagos, Nigeria</strong></span>
+      <span><strong>M.Sc.</strong> Mass Communication</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-solid" href="#projects">View My Work</a>
+      <a class="btn btn-line" href="#contact">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">About</span>
+      <h2>The voice behind the words</h2>
+    </div>
+    <div class="about">
+      <div class="about-card">
+        <div class="initial">DO</div>
+        <p>OYINLOYE DEBORAH OLUWADAMILOLA<br>
+        Content Writer &amp; Brand Storyteller<br><br>
+        +234 813 487 7206<br>
+        deborahoyinloye05@gmail.com<br>
+        linkedin.com/in/deborah-oyinloye</p>
+      </div>
+      <div class="about-body">
+        <p>Words have always been more than words to me. They're how organisations build trust, how movements inspire people, and how ideas travel.</p>
+        <p class="pull">Whether I'm developing a content strategy, writing a campaign email, editing long-form articles, or managing a publication, I care about one thing: making every piece of content useful, memorable, and human.</p>
+        <p>Over the past several years I've worked across editorial writing, content strategy, corporate communications, and digital publishing — helping brands, nonprofits, and faith-based organisations communicate with clarity and purpose. I currently lead content strategy at ReachAll Hub, and before that produced research-informed content for public and policy-facing audiences at SBM Intelligence (SB Morgen). My editorial roots go back to leading a full writing team as Editor-in-Chief, and running content and media operations end to end as an Acting Media Manager.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- WHAT I DO -->
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What I Do</span>
+      <h2>Four ways I put words to work</h2>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0 40px;">
+    <div class="grid4">
+      <div class="service-card">
+        <div class="num">01</div>
+        <h3>Content Strategy</h3>
+        <ul>
+          <li>Content calendars</li>
+          <li>Campaign planning</li>
+          <li>Messaging</li>
+          <li>Content audits</li>
+          <li>Editorial planning</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="num">02</div>
+        <h3>Editorial Writing</h3>
+        <ul>
+          <li>Blogs</li>
+          <li>Features</li>
+          <li>Articles</li>
+          <li>Thought leadership</li>
+          <li>Ghostwriting</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="num">03</div>
+        <h3>Brand Communications</h3>
+        <ul>
+          <li>Email campaigns</li>
+          <li>Newsletters</li>
+          <li>Corporate communications</li>
+          <li>Internal communications</li>
+          <li>Announcements</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="num">04</div>
+        <h3>Content Management</h3>
+        <ul>
+          <li>WordPress</li>
+          <li>SEO optimisation</li>
+          <li>Editorial workflows</li>
+          <li>Content operations</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- FEATURED PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Featured Projects</span>
+      <h2>Building communication that engaged real audiences</h2>
+    </div>
+
+    <div class="project">
+      <div class="project-meta">REACHALL HUB<br>2025 — Present</div>
+      <div>
+        <h3>Strengthening engagement across multiple audiences</h3>
+        <p>Formerly MMPraise Hub. Built and shaped communication across campaign emails, monthly newsletters, devotional emails, corporate communication, website content, and event campaigns.</p>
+        <div class="tags"><span class="tag">Content Strategy</span><span class="tag">Email Marketing</span><span class="tag">Copywriting</span><span class="tag">Editing</span><span class="tag">WordPress</span></div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-meta">LIGHTBEARERS GLOBAL</div>
+      <div>
+        <h3>Publishing faith-based digital content for a global audience</h3>
+        <p>Managed website content and blog publishing, oversaw SEO, and administered WordPress and author accounts for a global readership.</p>
+        <div class="tags"><span class="tag">Website Management</span><span class="tag">Blog Publishing</span><span class="tag">SEO</span><span class="tag">Author Management</span></div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-meta">WETRANSCEND MEDIA</div>
+      <div>
+        <h3>Building an online publication from the ground up</h3>
+        <p>Led editorial planning through to publication, edited a digital magazine, and managed a network of contributors.</p>
+        <div class="tags"><span class="tag">Editorial Leadership</span><span class="tag">Magazine Editing</span><span class="tag">Contributor Management</span></div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-meta">MARATHON MESSIAH'S PRAISE</div>
+      <div>
+        <h3>Telling the story of a global worship movement</h3>
+        <p>Wrote emails, social copy, and campaign messaging, and supported documentary promotion for a movement reaching audiences worldwide.</p>
+        <div class="tags"><span class="tag">Campaign Messaging</span><span class="tag">Social Copy</span><span class="tag">Documentary Promotion</span></div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-meta">DARE ADEBOYE FOUNDATION<br>Future Leaders Assembly</div>
+      <div>
+        <h3>Youth engagement content for a leadership assembly</h3>
+        <p>Developed campaign messaging and interview questions to engage a youth audience around leadership and purpose.</p>
+        <div class="tags"><span class="tag">Campaign Messaging</span><span class="tag">Interview Questions</span><span class="tag">Youth Engagement</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section class="casestudy">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Case Study</span>
+      <h2>Monthly Email Campaigns</h2>
+    </div>
+    <div class="cs-grid">
+      <div class="cs-cell">
+        <span class="eyebrow">The Challenge</span>
+        <p>Keep thousands of subscribers engaged every month without repeating the same messaging.</p>
+      </div>
+      <div class="cs-cell">
+        <span class="eyebrow">Approach</span>
+        <p>Developed fresh storytelling angles around recurring themes, focusing on curiosity, emotion, and clarity.</p>
+      </div>
+      <div class="cs-cell">
+        <span class="eyebrow">Result</span>
+        <p>Produced consistent monthly campaigns that aligned with each organisation's voice while maintaining reader interest.</p>
+      </div>
+    </div>
+    <div class="cs-applies">
+      <span>LightFest</span><span>Marathon Messiah's Praise</span><span>ReachAll</span><span>weTranscend</span><span>Lightbearers</span>
+    </div>
+  </div>
+</section>
+
+<!-- WRITING SAMPLES -->
+<section id="samples">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Writing Samples</span>
+      <h2>A closer look at the range</h2>
+    </div>
+    <div class="samples">
+      <div class="sample-col">
+        <span class="eyebrow">Articles</span>
+        <ul>
+          <li>Christian film research</li>
+          <li>Faith articles</li>
+          <li>Blog posts</li>
+          <li>Features</li>
+        </ul>
+      </div>
+      <div class="sample-col">
+        <span class="eyebrow">Email Campaigns</span>
+        <ul>
+          <li>Monthly campaigns</li>
+          <li>Launch emails</li>
+          <li>Outreach emails</li>
+          <li>Fundraising-style emails</li>
+          <li>Announcement emails</li>
+        </ul>
+      </div>
+      <div class="sample-col">
+        <span class="eyebrow">Brand Copy</span>
+        <ul>
+          <li>Website copy</li>
+          <li>Landing pages</li>
+          <li>Social media</li>
+          <li>Campaign messaging</li>
+        </ul>
+      </div>
+      <div class="sample-col">
+        <span class="eyebrow">Strategy</span>
+        <ul>
+          <li>Content calendars</li>
+          <li>Editorial guidelines</li>
+          <li>Content handbook</li>
+          <li>Brand messaging</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">My Process</span>
+      <h2>Four stages, every project</h2>
+    </div>
+    <div class="process">
+      <div class="process-step">
+        <div class="stepnum">01</div>
+        <h3>Understand</h3>
+        <p>Understand the audience and objective.</p>
+      </div>
+      <div class="process-step">
+        <div class="stepnum">02</div>
+        <h3>Research</h3>
+        <p>Research and develop a content direction.</p>
+      </div>
+      <div class="process-step">
+        <div class="stepnum">03</div>
+        <h3>Write &amp; Edit</h3>
+        <p>Write, edit, and refine for clarity and impact.</p>
+      </div>
+      <div class="process-step">
+        <div class="stepnum">04</div>
+        <h3>Deliver</h3>
+        <p>Deliver content that's ready to publish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- SKILLS + TOOLS -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Skills &amp; Tools</span>
+      <h2>What I bring to a project</h2>
+    </div>
+    <div class="skills-wrap">
+      <div>
+        <div class="skill-row"><span class="label">Content &amp; Copywriting</span><span class="items">Brand Storytelling · Social Copywriting · Blogs · Website Content · News Articles · Ebooks</span></div>
+        <div class="skill-row"><span class="label">Editorial Excellence</span><span class="items">High-level Editing · Proofreading · Editorial Review · Tone Consistency</span></div>
+        <div class="skill-row"><span class="label">Strategic Communications</span><span class="items">Audience Analysis · Messaging · Campaign Planning · Stakeholder Engagement</span></div>
+        <div class="skill-row"><span class="label">Digital &amp; Social</span><span class="items">Social Media Management · CMS/WordPress · News Site Management</span></div>
+        <div class="skill-row"><span class="label">Leadership &amp; Ops</span><span class="items">Team Leadership · Project Management · Partnership Development</span></div>
+      </div>
+      <div>
+        <span class="eyebrow" style="margin-bottom:16px; display:inline-block;">Tools</span>
+        <div class="tools-list">
+          <span class="tool-pill">WordPress</span>
+          <span class="tool-pill">Google Docs</span>
+          <span class="tool-pill">Notion</span>
+          <span class="tool-pill">Canva</span>
+          <span class="tool-pill">Adobe Express</span>
+          <span class="tool-pill">Elementor</span>
+          <span class="tool-pill">Rank Math SEO</span>
+          <span class="tool-pill">Google Analytics</span>
+          <span class="tool-pill">ChatGPT</span>
+          <span class="tool-pill">Claude</span>
+        </div>
+        <div class="note" style="margin-top:30px;">
+          "Looking for someone who can turn ideas into content people actually want to read? I'd love to hear about your project."
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#B8892B;">Let's Work Together</span>
+    <h2 style="margin-top:16px;">Ready to turn your ideas into content people remember?</h2>
+    <p>Whether it's a content strategy, a campaign, or an editorial voice for your brand — I'd love to hear about your project.</p>
+    <div class="contact-links">
+      <a class="btn btn-solid" href="mailto:deborahoyinloye05@gmail.com">Email Me</a>
+      <a class="btn btn-line" style="border-color:var(--paper); color:var(--paper);" href="https://linkedin.com/in/deborah-oyinloye" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-line" style="border-color:var(--paper); color:var(--paper);" href="https://drive.google.com/drive/folders/18UAt1qAaNE2xw1-l2_JF4rgIMFoYMepO?usp=drive_link" target="_blank" rel="noopener">Full Portfolio (Drive)</a>
+    </div>
+  </div>
+  <footer>Deborah Oyinloye — Content Strategist &amp; Editorial Writer · Lagos, Nigeria</footer>
+</section>
+
+</body>
+</html>
